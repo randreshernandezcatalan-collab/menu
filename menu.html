@@ -87,11 +87,11 @@
   .skills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
   .skill-tag { font-size: 12px; padding: 5px 14px; border-radius: 20px; border: 1px solid; font-weight: 500; font-family: 'Space Mono', monospace; transition: all 0.2s; }
   .skill-tag:hover { transform: translateY(-2px); }
-  .sk-cisco { color: #f97316; border-color: rgba(249,115,22,0.35); background: rgba(249,115,22,0.08); }
-  .sk-linux { color: #eab308; border-color: rgba(234,179,8,0.35);  background: rgba(234,179,8,0.08); }
-  .sk-net   { color: #6366f1; border-color: rgba(99,102,241,0.35); background: rgba(99,102,241,0.08); }
-  .sk-sec   { color: #ef4444; border-color: rgba(239,68,68,0.35);  background: rgba(239,68,68,0.08); }
-  .sk-srv   { color: #14b8a6; border-color: rgba(20,184,166,0.35); background: rgba(20,184,166,0.08); }
+  .sk-cisco  { color: #f97316; border-color: rgba(249,115,22,0.35);  background: rgba(249,115,22,0.08); }
+  .sk-linux  { color: #eab308; border-color: rgba(234,179,8,0.35);   background: rgba(234,179,8,0.08); }
+  .sk-net    { color: #6366f1; border-color: rgba(99,102,241,0.35);  background: rgba(99,102,241,0.08); }
+  .sk-sec    { color: #ef4444; border-color: rgba(239,68,68,0.35);   background: rgba(239,68,68,0.08); }
+  .sk-srv    { color: #14b8a6; border-color: rgba(20,184,166,0.35);  background: rgba(20,184,166,0.08); }
 
   /* DIVIDERS */
   .divider { display: flex; align-items: center; gap: 16px; margin: 60px 0 36px; animation: fadeUp 0.6s ease both; }
@@ -102,8 +102,9 @@
     letter-spacing: 0.18em; text-transform: uppercase;
     padding: 6px 18px; border-radius: 20px; border: 1px solid; font-weight: 700;
   }
-  .divider-label.cisco { color: #f97316; border-color: rgba(249,115,22,0.35); background: rgba(249,115,22,0.07); }
-  .divider-label.linux { color: #eab308; border-color: rgba(234,179,8,0.35);  background: rgba(234,179,8,0.07); }
+  .divider-label.cisco  { color: #f97316; border-color: rgba(249,115,22,0.35); background: rgba(249,115,22,0.07); }
+  .divider-label.linux  { color: #eab308; border-color: rgba(234,179,8,0.35);  background: rgba(234,179,8,0.07); }
+  .divider-label.sec    { color: #ef4444; border-color: rgba(239,68,68,0.35);  background: rgba(239,68,68,0.07); }
 
   /* GRID */
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; animation: fadeUp 0.6s 0.1s ease both; }
@@ -114,8 +115,8 @@
     text-decoration: none; display: flex; flex-direction: column; gap: 12px;
     transition: transform 0.25s, box-shadow 0.25s; position: relative; overflow: hidden;
   }
-  .card::before { content:''; position:absolute; inset:0; opacity:0; transition:opacity 0.25s; background:linear-gradient(135deg, rgba(255,255,255,0.04), transparent); }
-  .card:hover::before { opacity: 1; }
+  .card::before { content:''; position:absolute; inset:0; opacity:0; transition:opacity 0.25s; background:linear-gradient(135deg,rgba(255,255,255,0.04),transparent); }
+  .card:hover::before { opacity:1; }
   .card:hover { transform: translateY(-4px); }
 
   .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
@@ -172,6 +173,24 @@
   .c-teal .card-title { color:#5eead4; }
   .c-teal .ctag { color:#5eead4; border-color:rgba(20,184,166,.3); background:rgba(20,184,166,.1); }
 
+  .c-rose { background:linear-gradient(135deg,rgba(244,63,94,.08),rgba(244,63,94,.03)); border-color:rgba(244,63,94,.28); box-shadow:0 0 28px rgba(244,63,94,.05); }
+  .c-rose:hover { box-shadow:0 0 48px rgba(244,63,94,.18),0 12px 32px rgba(0,0,0,.3); }
+  .c-rose .card-icon { background:rgba(244,63,94,.12); border-color:rgba(244,63,94,.3); }
+  .c-rose .card-title { color:#fda4af; }
+  .c-rose .ctag { color:#fda4af; border-color:rgba(244,63,94,.3); background:rgba(244,63,94,.1); }
+
+  .c-violet { background:linear-gradient(135deg,rgba(139,92,246,.08),rgba(139,92,246,.03)); border-color:rgba(139,92,246,.28); box-shadow:0 0 28px rgba(139,92,246,.05); }
+  .c-violet:hover { box-shadow:0 0 48px rgba(139,92,246,.18),0 12px 32px rgba(0,0,0,.3); }
+  .c-violet .card-icon { background:rgba(139,92,246,.12); border-color:rgba(139,92,246,.3); }
+  .c-violet .card-title { color:#c4b5fd; }
+  .c-violet .ctag { color:#c4b5fd; border-color:rgba(139,92,246,.3); background:rgba(139,92,246,.1); }
+
+  /* COUNTER BADGE on divider */
+  .divider-count {
+    font-family: 'Space Mono', monospace; font-size: 10px;
+    color: var(--text-muted); margin-left: 6px; opacity: 0.6;
+  }
+
   /* FOOTER */
   .site-footer { margin-top:72px; padding-top:32px; border-top:1px solid rgba(255,255,255,0.06); display:flex; flex-direction:column; align-items:center; gap:8px; animation:fadeUp 0.6s 0.5s ease both; }
   .footer-name { font-family:'Space Mono',monospace; font-size:13px; color:var(--text-muted); }
@@ -204,8 +223,8 @@
     </p>
     <div class="stats">
       <div class="stat"><div class="stat-number">15+</div><div class="stat-label">Años de exp.</div></div>
-      <div class="stat"><div class="stat-number">8</div><div class="stat-label">Materiales</div></div>
-      <div class="stat"><div class="stat-number">Cisco</div><div class="stat-label">&amp; Linux</div></div>
+      <div class="stat"><div class="stat-number">10</div><div class="stat-label">Materiales</div></div>
+      <div class="stat"><div class="stat-number">3</div><div class="stat-label">Áreas</div></div>
     </div>
     <div class="skills">
       <span class="skill-tag sk-cisco">Cisco IOS</span>
@@ -215,148 +234,110 @@
       <span class="skill-tag sk-linux">Linux Server</span>
       <span class="skill-tag sk-linux">Shell Scripting</span>
       <span class="skill-tag sk-srv">IPv4 · IPv6</span>
+      <span class="skill-tag sk-sec">NMAP · Nessus</span>
       <span class="skill-tag sk-net">CCNA / CCNP</span>
     </div>
   </section>
 
-  <!-- CISCO -->
+  <!-- ══════════════ CISCO ══════════════ -->
   <div class="divider">
     <div class="divider-line"></div>
-    <div class="divider-label cisco">🔶 Cisco CCNA</div>
+    <div class="divider-label cisco">🔶 Cisco CCNA <span class="divider-count">5 materiales</span></div>
     <div class="divider-line"></div>
   </div>
 
   <div class="grid">
 
     <a class="card c-purple" href="https://randreshernandezcatalan-collab.github.io/cisco-ccna/protocolos-enrutamiento.html" target="_blank" rel="noopener">
-      <div class="card-top">
-        <div class="card-icon">📡</div>
-        <div class="card-arrow">↗</div>
-      </div>
-      <div>
-        <div class="card-title">Protocolos de Enrutamiento</div>
-        <div class="card-sub">cisco-ccna · Routing</div>
-      </div>
+      <div class="card-top"><div class="card-icon">📡</div><div class="card-arrow">↗</div></div>
+      <div><div class="card-title">Protocolos de Enrutamiento</div><div class="card-sub">cisco-ccna · Routing</div></div>
       <div class="card-desc">Árbol completo de protocolos dinámicos y estáticos: RIP, OSPF, EIGRP, BGP, IS-IS y rutas estáticas flotantes. Tabla de Distancias Administrativas.</div>
-      <div class="card-tags">
-        <span class="ctag">IGP</span><span class="ctag">EGP</span><span class="ctag">RIP</span><span class="ctag">BGP</span><span class="ctag">OSPF</span>
-      </div>
+      <div class="card-tags"><span class="ctag">IGP</span><span class="ctag">EGP</span><span class="ctag">RIP</span><span class="ctag">BGP</span><span class="ctag">OSPF</span></div>
     </a>
 
     <a class="card c-red" href="https://randreshernandezcatalan-collab.github.io/cisco-ccna/acls.html" target="_blank" rel="noopener">
-      <div class="card-top">
-        <div class="card-icon">🔒</div>
-        <div class="card-arrow">↗</div>
-      </div>
-      <div>
-        <div class="card-title">ACLs — Control de Acceso</div>
-        <div class="card-sub">cisco-ccna · Seguridad</div>
-      </div>
+      <div class="card-top"><div class="card-icon">🔒</div><div class="card-arrow">↗</div></div>
+      <div><div class="card-title">ACLs — Control de Acceso</div><div class="card-sub">cisco-ccna · Seguridad</div></div>
       <div class="card-desc">Concepto, Wildcard, ACL Estándar y Extendida, comandos de configuración IOS y rangos de numeración para IP Protocol.</div>
-      <div class="card-tags">
-        <span class="ctag">Estándar</span><span class="ctag">Extendida</span><span class="ctag">Wildcard</span><span class="ctag">Permit/Deny</span>
-      </div>
+      <div class="card-tags"><span class="ctag">Estándar</span><span class="ctag">Extendida</span><span class="ctag">Wildcard</span><span class="ctag">Permit/Deny</span></div>
     </a>
 
     <a class="card c-sky" href="https://randreshernandezcatalan-collab.github.io/cisco-ccna/ospf.html" target="_blank" rel="noopener">
-      <div class="card-top">
-        <div class="card-icon">🔄</div>
-        <div class="card-arrow">↗</div>
-      </div>
-      <div>
-        <div class="card-title">OSPF — Open Shortest Path First</div>
-        <div class="card-sub">cisco-ccna · Estado de Enlace</div>
-      </div>
+      <div class="card-top"><div class="card-icon">🔄</div><div class="card-arrow">↗</div></div>
+      <div><div class="card-title">OSPF — Open Shortest Path First</div><div class="card-sub">cisco-ccna · Estado de Enlace</div></div>
       <div class="card-desc">OSPFv2 para IPv4 y OSPFv3 para IPv6. Vecindad, estados DR/BDR, áreas, diseño jerárquico y comandos completos de verificación IOS.</div>
-      <div class="card-tags">
-        <span class="ctag">OSPFv2</span><span class="ctag">OSPFv3</span><span class="ctag">Dijkstra</span><span class="ctag">LSDB</span>
-      </div>
+      <div class="card-tags"><span class="ctag">OSPFv2</span><span class="ctag">OSPFv3</span><span class="ctag">Dijkstra</span><span class="ctag">LSDB</span></div>
     </a>
 
     <a class="card c-green" href="https://randreshernandezcatalan-collab.github.io/cisco-ccna/eigrp.html" target="_blank" rel="noopener">
-      <div class="card-top">
-        <div class="card-icon">⚡</div>
-        <div class="card-arrow">↗</div>
-      </div>
-      <div>
-        <div class="card-title">EIGRP — Enhanced IGRP</div>
-        <div class="card-sub">cisco-ccna · Cisco Propietario</div>
-      </div>
+      <div class="card-top"><div class="card-icon">⚡</div><div class="card-arrow">↗</div></div>
+      <div><div class="card-title">EIGRP — Enhanced IGRP</div><div class="card-sub">cisco-ccna · Cisco Propietario</div></div>
       <div class="card-desc">Tablas EIGRP, métrica compuesta, algoritmo DUAL, términos clave (Sucesor, FD, FS), los 5 paquetes y tabla de Distancias Administrativas.</div>
-      <div class="card-tags">
-        <span class="ctag">DUAL</span><span class="ctag">Sucesor</span><span class="ctag">Métrica</span><span class="ctag">Cisco</span>
-      </div>
+      <div class="card-tags"><span class="ctag">DUAL</span><span class="ctag">Sucesor</span><span class="ctag">Métrica</span><span class="ctag">Cisco</span></div>
     </a>
 
     <a class="card c-orange" href="https://randreshernandezcatalan-collab.github.io/cisco-ccna/ipv4.html" target="_blank" rel="noopener">
-      <div class="card-top">
-        <div class="card-icon">🌐</div>
-        <div class="card-arrow">↗</div>
-      </div>
-      <div>
-        <div class="card-title">IP Address — IPv4</div>
-        <div class="card-sub">cisco-ccna · Direccionamiento</div>
-      </div>
+      <div class="card-top"><div class="card-icon">🌐</div><div class="card-arrow">↗</div></div>
+      <div><div class="card-title">IP Address — IPv4</div><div class="card-sub">cisco-ccna · Direccionamiento</div></div>
       <div class="card-desc">Las 5 clases de IPv4, rangos privados y públicos, direcciones reservadas (loopback, multicast, experimental) y tabla comparativa.</div>
-      <div class="card-tags">
-        <span class="ctag">Clase A/B/C/D/E</span><span class="ctag">Privado</span><span class="ctag">Público</span>
-      </div>
+      <div class="card-tags"><span class="ctag">Clase A/B/C/D/E</span><span class="ctag">Privado</span><span class="ctag">Público</span></div>
     </a>
 
   </div>
 
-  <!-- LINUX -->
+  <!-- ══════════════ LINUX ══════════════ -->
+  <div class="divider" style="animation-delay:0.1s">
+    <div class="divider-line"></div>
+    <div class="divider-label linux">🐧 Linux <span class="divider-count">3 materiales</span></div>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="grid" style="animation-delay:0.15s">
+
+    <a class="card c-yellow" href="https://randreshernandezcatalan-collab.github.io/linux/comandos-1.html" target="_blank" rel="noopener">
+      <div class="card-top"><div class="card-icon">⌨️</div><div class="card-arrow">↗</div></div>
+      <div><div class="card-title">Comandos Linux — Parte 1</div><div class="card-sub">linux · Bash &amp; Shell</div></div>
+      <div class="card-desc">Comandos básicos, Shell, variables de entorno, pipes y filtros, permisos, estructura de directorios, montaje de sistemas y programación shell.</div>
+      <div class="card-tags"><span class="ctag">Bash</span><span class="ctag">Permisos</span><span class="ctag">Pipes</span><span class="ctag">Scripting</span></div>
+    </a>
+
+    <a class="card c-teal" href="https://randreshernandezcatalan-collab.github.io/guia-centos10/guia-centos.html" target="_blank" rel="noopener">
+      <div class="card-top"><div class="card-icon">🖥️</div><div class="card-arrow">↗</div></div>
+      <div><div class="card-title">Guía CentOS 10</div><div class="card-sub">guia-centos10 · Servidor Linux</div></div>
+      <div class="card-desc">Instalación y configuración de CentOS 10. Administración de servicios, configuración de red y gestión del servidor en entornos empresariales.</div>
+      <div class="card-tags"><span class="ctag">CentOS 10</span><span class="ctag">Servidor</span><span class="ctag">Servicios</span></div>
+    </a>
+
+    <a class="card c-yellow" href="https://randreshernandezcatalan-collab.github.io/guia-centos10/guia-x11.html" target="_blank" rel="noopener">
+      <div class="card-top"><div class="card-icon">🖱️</div><div class="card-arrow">↗</div></div>
+      <div><div class="card-title">Guía X11 — Interfaz Gráfica</div><div class="card-sub">guia-centos10 · X Window System</div></div>
+      <div class="card-desc">Configuración del servidor gráfico X11 en Linux. Instalación, configuración de display y gestión del entorno gráfico en CentOS.</div>
+      <div class="card-tags"><span class="ctag">X11</span><span class="ctag">X Window</span><span class="ctag">GUI</span><span class="ctag">Display</span></div>
+    </a>
+
+  </div>
+
+  <!-- ══════════════ SEGURIDAD ══════════════ -->
   <div class="divider" style="animation-delay:0.2s">
     <div class="divider-line"></div>
-    <div class="divider-label linux">🐧 Linux</div>
+    <div class="divider-label sec">🔴 Seguridad <span class="divider-count">2 materiales</span></div>
     <div class="divider-line"></div>
   </div>
 
   <div class="grid" style="animation-delay:0.25s">
 
-    <a class="card c-yellow" href="https://randreshernandezcatalan-collab.github.io/linux/comandos-1.html" target="_blank" rel="noopener">
-      <div class="card-top">
-        <div class="card-icon">⌨️</div>
-        <div class="card-arrow">↗</div>
-      </div>
-      <div>
-        <div class="card-title">Comandos Linux — Parte 1</div>
-        <div class="card-sub">linux · Bash &amp; Shell</div>
-      </div>
-      <div class="card-desc">Comandos básicos, Shell, variables de entorno, pipes y filtros, permisos, estructura de directorios, montaje de sistemas y programación shell.</div>
-      <div class="card-tags">
-        <span class="ctag">Bash</span><span class="ctag">Permisos</span><span class="ctag">Pipes</span><span class="ctag">Scripting</span>
-      </div>
+    <a class="card c-rose" href="https://randreshernandezcatalan-collab.github.io/linux/nmap.html" target="_blank" rel="noopener">
+      <div class="card-top"><div class="card-icon">🔍</div><div class="card-arrow">↗</div></div>
+      <div><div class="card-title">NMAP 6 — Listado de Comandos</div><div class="card-sub">linux · Escaneo de Redes</div></div>
+      <div class="card-desc">Referencia completa de opciones: descubrimiento de hosts, análisis de puertos, detección de SO, evasión de firewalls, scripting NSE y formatos de salida.</div>
+      <div class="card-tags"><span class="ctag">Port Scan</span><span class="ctag">OS Detection</span><span class="ctag">NSE</span><span class="ctag">Spoofing</span></div>
     </a>
 
-    <a class="card c-teal" href="https://randreshernandezcatalan-collab.github.io/guia-centos10/guia-centos.html" target="_blank" rel="noopener">
-      <div class="card-top">
-        <div class="card-icon">🖥️</div>
-        <div class="card-arrow">↗</div>
-      </div>
-      <div>
-        <div class="card-title">Guía CentOS 10</div>
-        <div class="card-sub">guia-centos10 · Servidor Linux</div>
-      </div>
-      <div class="card-desc">Instalación y configuración de CentOS 10. Administración de servicios, configuración de red y gestión del servidor en entornos empresariales.</div>
-      <div class="card-tags">
-        <span class="ctag">CentOS 10</span><span class="ctag">Servidor</span><span class="ctag">Servicios</span>
-      </div>
-    </a>
-
-    <a class="card c-yellow" href="https://randreshernandezcatalan-collab.github.io/guia-centos10/guia-x11.html" target="_blank" rel="noopener">
-      <div class="card-top">
-        <div class="card-icon">🖱️</div>
-        <div class="card-arrow">↗</div>
-      </div>
-      <div>
-        <div class="card-title">Guía X11 — Interfaz Gráfica</div>
-        <div class="card-sub">guia-centos10 · X Window System</div>
-      </div>
-      <div class="card-desc">Configuración del servidor gráfico X11 en Linux. Instalación, configuración de display y gestión del entorno gráfico en CentOS.</div>
-      <div class="card-tags">
-        <span class="ctag">X11</span><span class="ctag">X Window</span><span class="ctag">GUI</span><span class="ctag">Display</span>
-      </div>
+    <a class="card c-violet" href="https://randreshernandezcatalan-collab.github.io/linux/nessus.html" target="_blank" rel="noopener">
+      <div class="card-top"><div class="card-icon">🛡️</div><div class="card-arrow">↗</div></div>
+      <div><div class="card-title">Nessus en Kali Linux</div><div class="card-sub">linux · Análisis de Vulnerabilidades</div></div>
+      <div class="card-desc">Guía completa de instalación, configuración y uso de Nessus Essentials en Kali Linux. Incluye gestión de plugins, interfaz web y comandos de administración.</div>
+      <div class="card-tags"><span class="ctag">Nessus</span><span class="ctag">Kali Linux</span><span class="ctag">Vulnerabilidades</span><span class="ctag">Plugins</span></div>
     </a>
 
   </div>
@@ -370,3 +351,5 @@
 </div>
 </body>
 </html>
+
+
