@@ -30,20 +30,19 @@
     pointer-events: none; z-index: 0; opacity: 0.4;
   }
 
-  .blob { position: fixed; border-radius: 50%; filter: blur(130px); opacity: 0.07; pointer-events: none; z-index: 0; }
+  .blob { position: fixed; border-radius: 50%; filter: blur(130px); opacity: 0.06; pointer-events: none; z-index: 0; }
   .blob-1 { width: 600px; height: 600px; background: #6366f1; top: -200px; left: -150px; }
   .blob-2 { width: 500px; height: 500px; background: #14b8a6; bottom: -100px; right: -100px; }
   .blob-3 { width: 350px; height: 350px; background: #f97316; top: 45%; left: 38%; }
 
   .page { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 24px 80px; }
 
-  /* HERO */
+  /* ── HERO ── */
   .hero {
     padding: 80px 0 64px;
     display: flex; flex-direction: column; align-items: center; text-align: center;
     animation: fadeDown 0.7s ease both;
   }
-
   .hero-badge {
     font-family: 'Space Mono', monospace; font-size: 11px;
     letter-spacing: 0.25em; text-transform: uppercase;
@@ -87,13 +86,14 @@
   .skills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
   .skill-tag { font-size: 12px; padding: 5px 14px; border-radius: 20px; border: 1px solid; font-weight: 500; font-family: 'Space Mono', monospace; transition: all 0.2s; }
   .skill-tag:hover { transform: translateY(-2px); }
-  .sk-cisco  { color: #f97316; border-color: rgba(249,115,22,0.35);  background: rgba(249,115,22,0.08); }
-  .sk-linux  { color: #eab308; border-color: rgba(234,179,8,0.35);   background: rgba(234,179,8,0.08); }
-  .sk-net    { color: #6366f1; border-color: rgba(99,102,241,0.35);  background: rgba(99,102,241,0.08); }
-  .sk-sec    { color: #ef4444; border-color: rgba(239,68,68,0.35);   background: rgba(239,68,68,0.08); }
-  .sk-srv    { color: #14b8a6; border-color: rgba(20,184,166,0.35);  background: rgba(20,184,166,0.08); }
+  .sk-cisco   { color: #f97316; border-color: rgba(249,115,22,0.35);  background: rgba(249,115,22,0.08); }
+  .sk-linux   { color: #eab308; border-color: rgba(234,179,8,0.35);   background: rgba(234,179,8,0.08); }
+  .sk-net     { color: #6366f1; border-color: rgba(99,102,241,0.35);  background: rgba(99,102,241,0.08); }
+  .sk-sec     { color: #ef4444; border-color: rgba(239,68,68,0.35);   background: rgba(239,68,68,0.08); }
+  .sk-win     { color: #0078d4; border-color: rgba(0,120,212,0.35);   background: rgba(0,120,212,0.08); }
+  .sk-hw      { color: #10b981; border-color: rgba(16,185,129,0.35);  background: rgba(16,185,129,0.08); }
 
-  /* DIVIDERS */
+  /* ── DIVIDERS ── */
   .divider { display: flex; align-items: center; gap: 16px; margin: 60px 0 36px; animation: fadeUp 0.6s ease both; }
   .divider-line { flex: 1; height: 1px; background: rgba(255,255,255,0.07); }
   .divider-label {
@@ -102,14 +102,18 @@
     letter-spacing: 0.18em; text-transform: uppercase;
     padding: 6px 18px; border-radius: 20px; border: 1px solid; font-weight: 700;
   }
-  .divider-label.cisco  { color: #f97316; border-color: rgba(249,115,22,0.35); background: rgba(249,115,22,0.07); }
-  .divider-label.linux  { color: #eab308; border-color: rgba(234,179,8,0.35);  background: rgba(234,179,8,0.07); }
-  .divider-label.sec    { color: #ef4444; border-color: rgba(239,68,68,0.35);  background: rgba(239,68,68,0.07); }
+  .divider-count { font-size: 10px; opacity: 0.6; margin-left: 4px; font-weight: 400; }
 
-  /* GRID */
+  .lbl-cisco  { color: #f97316; border-color: rgba(249,115,22,0.35); background: rgba(249,115,22,0.07); }
+  .lbl-linux  { color: #eab308; border-color: rgba(234,179,8,0.35);  background: rgba(234,179,8,0.07); }
+  .lbl-sec    { color: #ef4444; border-color: rgba(239,68,68,0.35);  background: rgba(239,68,68,0.07); }
+  .lbl-win    { color: #0078d4; border-color: rgba(0,120,212,0.35);  background: rgba(0,120,212,0.07); }
+  .lbl-hw     { color: #10b981; border-color: rgba(16,185,129,0.35); background: rgba(16,185,129,0.07); }
+
+  /* ── GRID ── */
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; animation: fadeUp 0.6s 0.1s ease both; }
 
-  /* CARD */
+  /* ── CARD ── */
   .card {
     border-radius: 16px; padding: 22px; border: 1px solid;
     text-decoration: none; display: flex; flex-direction: column; gap: 12px;
@@ -119,79 +123,90 @@
   .card:hover::before { opacity:1; }
   .card:hover { transform: translateY(-4px); }
 
-  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
   .card-icon { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; border:1px solid; }
   .card-arrow { width:28px; height:28px; border-radius:8px; border:1px solid rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; color:var(--text-muted); font-size:14px; flex-shrink:0; transition:all 0.2s; }
   .card:hover .card-arrow { border-color:rgba(255,255,255,0.25); color:var(--text); transform:translate(2px,-2px); }
 
-  .card-title { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
-  .card-sub   { font-size: 11px; color: var(--text-muted); font-family: 'Space Mono', monospace; margin-top: 2px; }
-  .card-desc  { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; }
-  .card-tags  { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
-  .ctag { font-size: 10px; padding: 3px 8px; border-radius: 5px; font-family: 'Space Mono', monospace; border: 1px solid; }
+  .card-title { font-size:15px; font-weight:700; letter-spacing:-0.01em; line-height:1.2; }
+  .card-sub   { font-size:11px; color:var(--text-muted); font-family:'Space Mono',monospace; margin-top:2px; }
+  .card-desc  { font-size:12.5px; color:var(--text-muted); line-height:1.6; }
+  .card-tags  { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; }
+  .ctag { font-size:10px; padding:3px 8px; border-radius:5px; font-family:'Space Mono',monospace; border:1px solid; }
 
-  /* COLOR THEMES */
-  .c-purple { background:linear-gradient(135deg,rgba(99,102,241,.08),rgba(99,102,241,.03)); border-color:rgba(99,102,241,.28); box-shadow:0 0 28px rgba(99,102,241,.05); }
+  /* ── CARD COLOR THEMES ── */
+  /* Cisco */
+  .c-purple { background:linear-gradient(135deg,rgba(99,102,241,.08),rgba(99,102,241,.03)); border-color:rgba(99,102,241,.28); }
   .c-purple:hover { box-shadow:0 0 48px rgba(99,102,241,.16),0 12px 32px rgba(0,0,0,.3); }
   .c-purple .card-icon { background:rgba(99,102,241,.12); border-color:rgba(99,102,241,.3); }
-  .c-purple .card-title { color:#a5b4fc; }
-  .c-purple .ctag { color:#a5b4fc; border-color:rgba(99,102,241,.3); background:rgba(99,102,241,.1); }
+  .c-purple .card-title,.c-purple .ctag { color:#a5b4fc; }
+  .c-purple .ctag { border-color:rgba(99,102,241,.3); background:rgba(99,102,241,.1); }
 
-  .c-red { background:linear-gradient(135deg,rgba(239,68,68,.08),rgba(239,68,68,.03)); border-color:rgba(239,68,68,.28); box-shadow:0 0 28px rgba(239,68,68,.05); }
+  .c-red { background:linear-gradient(135deg,rgba(239,68,68,.08),rgba(239,68,68,.03)); border-color:rgba(239,68,68,.28); }
   .c-red:hover { box-shadow:0 0 48px rgba(239,68,68,.16),0 12px 32px rgba(0,0,0,.3); }
   .c-red .card-icon { background:rgba(239,68,68,.12); border-color:rgba(239,68,68,.3); }
-  .c-red .card-title { color:#fca5a5; }
-  .c-red .ctag { color:#fca5a5; border-color:rgba(239,68,68,.3); background:rgba(239,68,68,.1); }
+  .c-red .card-title,.c-red .ctag { color:#fca5a5; }
+  .c-red .ctag { border-color:rgba(239,68,68,.3); background:rgba(239,68,68,.1); }
 
-  .c-sky { background:linear-gradient(135deg,rgba(56,189,248,.08),rgba(56,189,248,.03)); border-color:rgba(56,189,248,.28); box-shadow:0 0 28px rgba(56,189,248,.05); }
+  .c-sky { background:linear-gradient(135deg,rgba(56,189,248,.08),rgba(56,189,248,.03)); border-color:rgba(56,189,248,.28); }
   .c-sky:hover { box-shadow:0 0 48px rgba(56,189,248,.16),0 12px 32px rgba(0,0,0,.3); }
   .c-sky .card-icon { background:rgba(56,189,248,.12); border-color:rgba(56,189,248,.3); }
-  .c-sky .card-title { color:#7dd3fc; }
-  .c-sky .ctag { color:#7dd3fc; border-color:rgba(56,189,248,.3); background:rgba(56,189,248,.1); }
+  .c-sky .card-title,.c-sky .ctag { color:#7dd3fc; }
+  .c-sky .ctag { border-color:rgba(56,189,248,.3); background:rgba(56,189,248,.1); }
 
-  .c-green { background:linear-gradient(135deg,rgba(16,185,129,.08),rgba(16,185,129,.03)); border-color:rgba(16,185,129,.28); box-shadow:0 0 28px rgba(16,185,129,.05); }
+  .c-green { background:linear-gradient(135deg,rgba(16,185,129,.08),rgba(16,185,129,.03)); border-color:rgba(16,185,129,.28); }
   .c-green:hover { box-shadow:0 0 48px rgba(16,185,129,.16),0 12px 32px rgba(0,0,0,.3); }
   .c-green .card-icon { background:rgba(16,185,129,.12); border-color:rgba(16,185,129,.3); }
-  .c-green .card-title { color:#6ee7b7; }
-  .c-green .ctag { color:#6ee7b7; border-color:rgba(16,185,129,.3); background:rgba(16,185,129,.1); }
+  .c-green .card-title,.c-green .ctag { color:#6ee7b7; }
+  .c-green .ctag { border-color:rgba(16,185,129,.3); background:rgba(16,185,129,.1); }
 
-  .c-orange { background:linear-gradient(135deg,rgba(249,115,22,.08),rgba(249,115,22,.03)); border-color:rgba(249,115,22,.28); box-shadow:0 0 28px rgba(249,115,22,.05); }
+  .c-orange { background:linear-gradient(135deg,rgba(249,115,22,.08),rgba(249,115,22,.03)); border-color:rgba(249,115,22,.28); }
   .c-orange:hover { box-shadow:0 0 48px rgba(249,115,22,.16),0 12px 32px rgba(0,0,0,.3); }
   .c-orange .card-icon { background:rgba(249,115,22,.12); border-color:rgba(249,115,22,.3); }
-  .c-orange .card-title { color:#fdba74; }
-  .c-orange .ctag { color:#fdba74; border-color:rgba(249,115,22,.3); background:rgba(249,115,22,.1); }
+  .c-orange .card-title,.c-orange .ctag { color:#fdba74; }
+  .c-orange .ctag { border-color:rgba(249,115,22,.3); background:rgba(249,115,22,.1); }
 
-  .c-yellow { background:linear-gradient(135deg,rgba(234,179,8,.08),rgba(234,179,8,.03)); border-color:rgba(234,179,8,.28); box-shadow:0 0 28px rgba(234,179,8,.05); }
+  /* Linux */
+  .c-yellow { background:linear-gradient(135deg,rgba(234,179,8,.08),rgba(234,179,8,.03)); border-color:rgba(234,179,8,.28); }
   .c-yellow:hover { box-shadow:0 0 48px rgba(234,179,8,.16),0 12px 32px rgba(0,0,0,.3); }
   .c-yellow .card-icon { background:rgba(234,179,8,.12); border-color:rgba(234,179,8,.3); }
-  .c-yellow .card-title { color:#fde047; }
-  .c-yellow .ctag { color:#fde047; border-color:rgba(234,179,8,.3); background:rgba(234,179,8,.1); }
+  .c-yellow .card-title,.c-yellow .ctag { color:#fde047; }
+  .c-yellow .ctag { border-color:rgba(234,179,8,.3); background:rgba(234,179,8,.1); }
 
-  .c-teal { background:linear-gradient(135deg,rgba(20,184,166,.08),rgba(20,184,166,.03)); border-color:rgba(20,184,166,.28); box-shadow:0 0 28px rgba(20,184,166,.05); }
+  .c-teal { background:linear-gradient(135deg,rgba(20,184,166,.08),rgba(20,184,166,.03)); border-color:rgba(20,184,166,.28); }
   .c-teal:hover { box-shadow:0 0 48px rgba(20,184,166,.16),0 12px 32px rgba(0,0,0,.3); }
   .c-teal .card-icon { background:rgba(20,184,166,.12); border-color:rgba(20,184,166,.3); }
-  .c-teal .card-title { color:#5eead4; }
-  .c-teal .ctag { color:#5eead4; border-color:rgba(20,184,166,.3); background:rgba(20,184,166,.1); }
+  .c-teal .card-title,.c-teal .ctag { color:#5eead4; }
+  .c-teal .ctag { border-color:rgba(20,184,166,.3); background:rgba(20,184,166,.1); }
 
-  .c-rose { background:linear-gradient(135deg,rgba(244,63,94,.08),rgba(244,63,94,.03)); border-color:rgba(244,63,94,.28); box-shadow:0 0 28px rgba(244,63,94,.05); }
+  /* Seguridad */
+  .c-rose { background:linear-gradient(135deg,rgba(244,63,94,.08),rgba(244,63,94,.03)); border-color:rgba(244,63,94,.28); }
   .c-rose:hover { box-shadow:0 0 48px rgba(244,63,94,.18),0 12px 32px rgba(0,0,0,.3); }
   .c-rose .card-icon { background:rgba(244,63,94,.12); border-color:rgba(244,63,94,.3); }
-  .c-rose .card-title { color:#fda4af; }
-  .c-rose .ctag { color:#fda4af; border-color:rgba(244,63,94,.3); background:rgba(244,63,94,.1); }
+  .c-rose .card-title,.c-rose .ctag { color:#fda4af; }
+  .c-rose .ctag { border-color:rgba(244,63,94,.3); background:rgba(244,63,94,.1); }
 
-  .c-violet { background:linear-gradient(135deg,rgba(139,92,246,.08),rgba(139,92,246,.03)); border-color:rgba(139,92,246,.28); box-shadow:0 0 28px rgba(139,92,246,.05); }
+  .c-violet { background:linear-gradient(135deg,rgba(139,92,246,.08),rgba(139,92,246,.03)); border-color:rgba(139,92,246,.28); }
   .c-violet:hover { box-shadow:0 0 48px rgba(139,92,246,.18),0 12px 32px rgba(0,0,0,.3); }
   .c-violet .card-icon { background:rgba(139,92,246,.12); border-color:rgba(139,92,246,.3); }
-  .c-violet .card-title { color:#c4b5fd; }
-  .c-violet .ctag { color:#c4b5fd; border-color:rgba(139,92,246,.3); background:rgba(139,92,246,.1); }
+  .c-violet .card-title,.c-violet .ctag { color:#c4b5fd; }
+  .c-violet .ctag { border-color:rgba(139,92,246,.3); background:rgba(139,92,246,.1); }
 
-  /* COUNTER BADGE on divider */
-  .divider-count {
-    font-family: 'Space Mono', monospace; font-size: 10px;
-    color: var(--text-muted); margin-left: 6px; opacity: 0.6;
-  }
+  /* Windows */
+  .c-blue { background:linear-gradient(135deg,rgba(0,120,212,.08),rgba(0,120,212,.03)); border-color:rgba(0,120,212,.28); }
+  .c-blue:hover { box-shadow:0 0 48px rgba(0,120,212,.18),0 12px 32px rgba(0,0,0,.3); }
+  .c-blue .card-icon { background:rgba(0,120,212,.12); border-color:rgba(0,120,212,.3); }
+  .c-blue .card-title,.c-blue .ctag { color:#60a5fa; }
+  .c-blue .ctag { border-color:rgba(0,120,212,.3); background:rgba(0,120,212,.1); }
 
-  /* FOOTER */
+  /* Soporte Hardware */
+  .c-emerald { background:linear-gradient(135deg,rgba(16,185,129,.08),rgba(5,150,105,.03)); border-color:rgba(16,185,129,.28); }
+  .c-emerald:hover { box-shadow:0 0 48px rgba(16,185,129,.18),0 12px 32px rgba(0,0,0,.3); }
+  .c-emerald .card-icon { background:rgba(16,185,129,.12); border-color:rgba(16,185,129,.3); }
+  .c-emerald .card-title,.c-emerald .ctag { color:#34d399; }
+  .c-emerald .ctag { border-color:rgba(16,185,129,.3); background:rgba(16,185,129,.1); }
+
+  /* ── FOOTER ── */
   .site-footer { margin-top:72px; padding-top:32px; border-top:1px solid rgba(255,255,255,0.06); display:flex; flex-direction:column; align-items:center; gap:8px; animation:fadeUp 0.6s 0.5s ease both; }
   .footer-name { font-family:'Space Mono',monospace; font-size:13px; color:var(--text-muted); }
   .footer-copy { font-size:12px; color:#334155; font-family:'Space Mono',monospace; }
@@ -199,9 +214,7 @@
   @keyframes fadeDown { from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);} }
   @keyframes fadeUp   { from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);} }
 
-  @media(max-width:600px){
-    .stats{gap:20px;} .grid{grid-template-columns:1fr;} .hero{padding:52px 0 44px;}
-  }
+  @media(max-width:600px){ .stats{gap:20px;} .grid{grid-template-columns:1fr;} .hero{padding:52px 0 44px;} }
 </style>
 </head>
 <body>
@@ -223,8 +236,8 @@
     </p>
     <div class="stats">
       <div class="stat"><div class="stat-number">15+</div><div class="stat-label">Años de exp.</div></div>
-      <div class="stat"><div class="stat-number">10</div><div class="stat-label">Materiales</div></div>
-      <div class="stat"><div class="stat-number">3</div><div class="stat-label">Áreas</div></div>
+      <div class="stat"><div class="stat-number">12</div><div class="stat-label">Materiales</div></div>
+      <div class="stat"><div class="stat-number">5</div><div class="stat-label">Áreas</div></div>
     </div>
     <div class="skills">
       <span class="skill-tag sk-cisco">Cisco IOS</span>
@@ -233,19 +246,19 @@
       <span class="skill-tag sk-sec">ACLs &amp; Firewall</span>
       <span class="skill-tag sk-linux">Linux Server</span>
       <span class="skill-tag sk-linux">Shell Scripting</span>
-      <span class="skill-tag sk-srv">IPv4 · IPv6</span>
+      <span class="skill-tag sk-win">Windows CMD</span>
       <span class="skill-tag sk-sec">NMAP · Nessus</span>
+      <span class="skill-tag sk-hw">Soporte Hardware</span>
       <span class="skill-tag sk-net">CCNA / CCNP</span>
     </div>
   </section>
 
-  <!-- ══════════════ CISCO ══════════════ -->
+  <!-- ══════════ CISCO CCNA ══════════ -->
   <div class="divider">
     <div class="divider-line"></div>
-    <div class="divider-label cisco">🔶 Cisco CCNA <span class="divider-count">5 materiales</span></div>
+    <div class="divider-label lbl-cisco">🔶 Cisco CCNA <span class="divider-count">5 materiales</span></div>
     <div class="divider-line"></div>
   </div>
-
   <div class="grid">
 
     <a class="card c-purple" href="https://randreshernandezcatalan-collab.github.io/cisco-ccna/protocolos-enrutamiento.html" target="_blank" rel="noopener">
@@ -285,14 +298,13 @@
 
   </div>
 
-  <!-- ══════════════ LINUX ══════════════ -->
-  <div class="divider" style="animation-delay:0.1s">
+  <!-- ══════════ LINUX ══════════ -->
+  <div class="divider" style="animation-delay:0.08s">
     <div class="divider-line"></div>
-    <div class="divider-label linux">🐧 Linux <span class="divider-count">3 materiales</span></div>
+    <div class="divider-label lbl-linux">🐧 Linux <span class="divider-count">3 materiales</span></div>
     <div class="divider-line"></div>
   </div>
-
-  <div class="grid" style="animation-delay:0.15s">
+  <div class="grid" style="animation-delay:0.1s">
 
     <a class="card c-yellow" href="https://randreshernandezcatalan-collab.github.io/linux/comandos-1.html" target="_blank" rel="noopener">
       <div class="card-top"><div class="card-icon">⌨️</div><div class="card-arrow">↗</div></div>
@@ -317,14 +329,30 @@
 
   </div>
 
-  <!-- ══════════════ SEGURIDAD ══════════════ -->
-  <div class="divider" style="animation-delay:0.2s">
+  <!-- ══════════ WINDOWS ══════════ -->
+  <div class="divider" style="animation-delay:0.14s">
     <div class="divider-line"></div>
-    <div class="divider-label sec">🔴 Seguridad <span class="divider-count">2 materiales</span></div>
+    <div class="divider-label lbl-win">🪟 Windows <span class="divider-count">1 material</span></div>
     <div class="divider-line"></div>
   </div>
+  <div class="grid" style="animation-delay:0.16s">
 
-  <div class="grid" style="animation-delay:0.25s">
+    <a class="card c-blue" href="https://randreshernandezcatalan-collab.github.io/windows/windows-cmd.html" target="_blank" rel="noopener">
+      <div class="card-top"><div class="card-icon">⌨️</div><div class="card-arrow">↗</div></div>
+      <div><div class="card-title">Comandos Útiles — Windows CMD</div><div class="card-sub">windows · CMD &amp; PowerShell</div></div>
+      <div class="card-desc">Más de 80 comandos organizados por categoría: red, Wi-Fi, sistema, disco, usuarios, firewall, diagnóstico y herramientas de administración.</div>
+      <div class="card-tags"><span class="ctag">ipconfig</span><span class="ctag">netstat</span><span class="ctag">netsh</span><span class="ctag">sfc</span><span class="ctag">Firewall</span></div>
+    </a>
+
+  </div>
+
+  <!-- ══════════ SEGURIDAD ══════════ -->
+  <div class="divider" style="animation-delay:0.2s">
+    <div class="divider-line"></div>
+    <div class="divider-label lbl-sec">🔴 Seguridad <span class="divider-count">2 materiales</span></div>
+    <div class="divider-line"></div>
+  </div>
+  <div class="grid" style="animation-delay:0.22s">
 
     <a class="card c-rose" href="https://randreshernandezcatalan-collab.github.io/linux/nmap.html" target="_blank" rel="noopener">
       <div class="card-top"><div class="card-icon">🔍</div><div class="card-arrow">↗</div></div>
@@ -336,8 +364,25 @@
     <a class="card c-violet" href="https://randreshernandezcatalan-collab.github.io/linux/nessus.html" target="_blank" rel="noopener">
       <div class="card-top"><div class="card-icon">🛡️</div><div class="card-arrow">↗</div></div>
       <div><div class="card-title">Nessus en Kali Linux</div><div class="card-sub">linux · Análisis de Vulnerabilidades</div></div>
-      <div class="card-desc">Guía completa de instalación, configuración y uso de Nessus Essentials en Kali Linux. Incluye gestión de plugins, interfaz web y comandos de administración.</div>
+      <div class="card-desc">Guía completa de instalación, configuración y uso de Nessus Essentials en Kali Linux. Gestión de plugins, interfaz web y comandos de administración.</div>
       <div class="card-tags"><span class="ctag">Nessus</span><span class="ctag">Kali Linux</span><span class="ctag">Vulnerabilidades</span><span class="ctag">Plugins</span></div>
+    </a>
+
+  </div>
+
+  <!-- ══════════ SOPORTE / HARDWARE ══════════ -->
+  <div class="divider" style="animation-delay:0.26s">
+    <div class="divider-line"></div>
+    <div class="divider-label lbl-hw">🖥️ Soporte Computacional <span class="divider-count">1 material</span></div>
+    <div class="divider-line"></div>
+  </div>
+  <div class="grid" style="animation-delay:0.28s">
+
+    <a class="card c-emerald" href="https://randreshernandezcatalan-collab.github.io/soporte/hardware.html" target="_blank" rel="noopener">
+      <div class="card-top"><div class="card-icon">🔧</div><div class="card-arrow">↗</div></div>
+      <div><div class="card-title">Hardware de Equipos Computacionales</div><div class="card-sub">soporte · Componentes &amp; Arquitectura</div></div>
+      <div class="card-desc">Componentes básicos de PC, Mac y Servidores. Tipos de memoria RAM (DDR1–DDR5), almacenamiento HDD/SSD, niveles RAID y conceptos de soporte computacional.</div>
+      <div class="card-tags"><span class="ctag">CPU · RAM</span><span class="ctag">HDD · SSD</span><span class="ctag">RAID</span><span class="ctag">Servidor</span><span class="ctag">Apple Silicon</span></div>
     </a>
 
   </div>
@@ -351,4 +396,3 @@
 </div>
 </body>
 </html>
-
